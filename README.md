@@ -252,16 +252,18 @@ EpicEvents/
 .venv\Scripts\activate  # Windows
 source .venv/bin/activate  # Linux/macOS
 
-# Lancer pytest
-pytest -v
+# Lancer pytest depuis la racine du dépôt
+python -m pytest -v
 ```
+
+`python -m pytest` ajoute la racine du dépôt au chemin d'import ; lancé seul, `pytest` échoue sur `ModuleNotFoundError: No module named 'app'`.
 
 ### Lancer les tests avec couverture
 
 `pytest-cov` est installé avec `requirements.txt`. Les tests utilisent une base SQLite en mémoire et une clé de test : ni PostgreSQL ni fichier `.env` ne sont nécessaires.
 
 ```bash
-pytest --cov=app.models --cov=app.auth --cov=app.managers --cov-report=term-missing tests/
+python -m pytest --cov=app.models --cov=app.auth --cov=app.managers --cov-report=term-missing tests/
 ```
 
 ## 🔐 Permissions par rôle
@@ -332,7 +334,7 @@ La couche de présentation en ligne de commande (`app/views/`, `app/cli_app.py`)
 
 **Commande pour reproduire** :
 ```bash
-pytest --cov=app.models --cov=app.auth --cov=app.managers --cov-report=term-missing tests/
+python -m pytest --cov=app.models --cov=app.auth --cov=app.managers --cov-report=term-missing tests/
 ```
 
 ## ⚠️ Limites connues
