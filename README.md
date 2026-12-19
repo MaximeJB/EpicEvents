@@ -26,7 +26,6 @@ L'application implémente un système de permissions basé sur les rôles (RBAC)
 - Créer un client (Sales/Gestion)
 - Lister les clients (filtré selon le rôle)
 - Modifier les informations client
-- Recherche et affichage détaillé
  
 ### Gestion des contrats
 - Créer des contrats (Gestion uniquement)
@@ -310,7 +309,7 @@ python -m pytest --cov=app.models --cov=app.auth --cov=app.managers --cov-report
  
 ## 📊 Qualité du code
  
-### Rapport de tests (mesuré le 19 décembre 2026)
+### Rapport de tests (mesuré le 19 décembre 2026 avec python 3.12)
  
 **129 tests réussis. Couverture de la logique métier (modèles, authentification, couche d'accès aux données) : 93 %.**
  
