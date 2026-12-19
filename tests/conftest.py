@@ -9,6 +9,11 @@ Ce fichier contient :
 
 import pytest
 import os
+
+# app/auth.py lit SECRET_KEY au chargement : sans cette valeur de test, la suite
+# dépendrait d'un fichier .env local et les tests JWT échoueraient sur un poste neuf.
+os.environ.setdefault("SECRET_KEY", "cle-de-test-uniquement")
+
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 from app.models import Base, Role, User, Client, Contract
